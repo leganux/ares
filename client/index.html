@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARES Galaxy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="ares-window">
+        <!-- Barra de título estilo Windows clásico -->
+        <div class="ares-title-bar">
+            <div class="ares-title-icon"><i class="fas fa-fire ares-logo"></i></div>
+            <div class="ares-title">ARES Galaxy</div>
+            <div class="ares-window-controls">
+                <span class="ares-minimize">_</span>
+                <span class="ares-maximize">□</span>
+                <span class="ares-close">×</span>
+            </div>
+        </div>
+        
+        <!-- Menú principal estilo Windows clásico -->
+        <div class="ares-menu-bar">
+            <div class="ares-menu-item">File</div>
+            <div class="ares-menu-item">View</div>
+            <div class="ares-menu-item">Tools</div>
+            <div class="ares-menu-item">Help</div>
+            <div class="ares-status" id="node-info">Connected</div>
+        </div>
+        
+        <!-- Barra de pestañas estilo Windows clásico -->
+        <div class="ares-tabs">
+            <div class="ares-tab active">Search</div>
+            <div class="ares-tab">Transfers</div>
+            <div class="ares-tab">Library</div>
+            <div class="ares-tab">Chat</div>
+        </div>
+        
+        <div class="ares-content">
+            <!-- Panel izquierdo - Categorías y Compartidos -->
+            <div class="ares-sidebar">
+                <div class="ares-panel">
+                    <div class="ares-panel-header">Categories</div>
+                    <div class="ares-panel-content">
+                        <div class="ares-category"><i class="fas fa-music"></i> Audio</div>
+                        <div class="ares-category"><i class="fas fa-video"></i> Video</div>
+                        <div class="ares-category"><i class="fas fa-file"></i> Documents</div>
+                        <div class="ares-category"><i class="fas fa-image"></i> Images</div>
+                        <div class="ares-category"><i class="fas fa-gamepad"></i> Software</div>
+                    </div>
+                </div>
+                
+                <div class="ares-panel mt-2">
+                    <div class="ares-panel-header">Shared Files</div>
+                    <div class="ares-panel-content">
+                        <button class="ares-button" id="select-folder"><i class="fas fa-folder-open"></i> Add Files</button>
+                        <div id="shared-files-list" class="ares-file-list"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel central - Búsqueda y Resultados -->
+            <div class="ares-main-content">
+                <!-- Barra de búsqueda -->
+                <div class="ares-search-bar">
+                    <input type="text" id="search-input" placeholder="Search files...">
+                    <select class="ares-select">
+                        <option>Audio</option>
+                        <option>All Files</option>
+                    </select>
+                    <button id="search-btn" class="ares-button"><i class="fas fa-search"></i> Search</button>
+                </div>
+                
+                <!-- Resultados de búsqueda -->
+                <div class="ares-results-header">
+                    <div class="ares-col-name">File Name</div>
+                    <div class="ares-col-size">Size</div>
+                    <div class="ares-col-type">Type</div>
+                    <div class="ares-col-action">Action</div>
+                </div>
+                
+                <div id="search-results" class="ares-search-results"></div>
+                
+                <!-- Descargas -->
+                <div class="ares-panel mt-2">
+                    <div class="ares-panel-header">Downloads</div>
+                    <div id="downloads-list" class="ares-panel-content"></div>
+                </div>
+            </div>
+            
+            <!-- Panel derecho - Chat -->
+            <div class="ares-sidebar">
+                <div class="ares-panel">
+                    <div class="ares-panel-header">Chat</div>
+                    <div class="ares-panel-content">
+                        <div id="chat-messages" class="ares-chat-messages"></div>
+                        <div class="ares-chat-input">
+                            <input type="text" id="chat-input" placeholder="Type a message...">
+                            <button id="send-msg-btn" class="ares-button"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reproductor de audio -->
+                <div class="ares-panel mt-2">
+                    <div class="ares-panel-header">Media Player</div>
+                    <div class="ares-panel-content">
+                        <div id="media-player" class="ares-media-player">
+                            <div id="now-playing" class="ares-now-playing">No file playing</div>
+                            <div class="ares-player-controls">
+                                <button class="ares-player-button"><i class="fas fa-step-backward"></i></button>
+                                <button class="ares-player-button"><i class="fas fa-play"></i></button>
+                                <button class="ares-player-button"><i class="fas fa-stop"></i></button>
+                                <button class="ares-player-button"><i class="fas fa-step-forward"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Barra de estado estilo Windows clásico -->
+        <div class="ares-status-bar">
+            <div>Connected Nodes: <span id="nodes-count">0</span></div>
+            <div>Files Shared: <span id="files-count">0</span></div>
+            <div>ARES Galaxy v1.0</div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
